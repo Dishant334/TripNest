@@ -1,0 +1,43 @@
+<% layout("/layouts/boilerplate") %>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #e0f7fa, #e1bee7); margin: 0; padding: 0;">
+
+  <!-- ✅ Adds space below navbar -->
+  <div style="margin-top: 120px; display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 150px);">
+
+    <form method="POST" action="/home" enctype="multipart/form-data" 
+          style="background: white; padding: 40px 50px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); width: 400px; display: flex; flex-direction: column; gap: 18px;">
+
+      <h2 style="text-align: center; color: #4A148C; margin-bottom: 10px;">➕ Add New Listing</h2>
+
+      <input type="text" name="listing[title]" placeholder="Enter Title" required
+             style="padding: 12px; border: 1px solid #ccc; border-radius: 10px; font-size: 15px; outline: none;"
+             onfocus="this.style.borderColor='#7B1FA2';" onblur="this.style.borderColor='#ccc';">
+
+      <textarea name="listing[description]" cols="20" rows="5" placeholder="Enter Description" required 
+                style="padding: 12px; border: 1px solid #ccc; border-radius: 10px; font-size: 15px; resize: none; outline: none;"
+                onfocus="this.style.borderColor='#7B1FA2';" onblur="this.style.borderColor='#ccc';"></textarea>
+      <input type="file" name="listing[image]" placeholder="Image detail"
+             style="padding: 12px; border: 1px solid #ccc; border-radius: 10px; font-size: 15px; outline: none;"
+             onfocus="this.style.borderColor='#7B1FA2';" onblur="this.style.borderColor='#ccc';">
+
+      <input type="text" name="listing[price]" placeholder="Enter Price" required
+             style="padding: 12px; border: 1px solid #ccc; border-radius: 10px; font-size: 15px; outline: none;"
+             onfocus="this.style.borderColor='#7B1FA2';" onblur="this.style.borderColor='#ccc';">
+
+      <input type="text" name="listing[location]" placeholder="Enter Location" required
+             style="padding: 12px; border: 1px solid #ccc; border-radius: 10px; font-size: 15px; outline: none;"
+             onfocus="this.style.borderColor='#7B1FA2';" onblur="this.style.borderColor='#ccc';">
+
+      <input type="text" name="listing[country]" placeholder="Enter Country" required
+             style="padding: 12px; border: 1px solid #ccc; border-radius: 10px; font-size: 15px; outline: none;"
+             onfocus="this.style.borderColor='#7B1FA2';" onblur="this.style.borderColor='#ccc';">
+
+      <button type="submit"
+              style="margin-top: 10px; padding: 14px; background: linear-gradient(135deg, #7B1FA2, #4A148C); color: white; font-size: 16px; font-weight: 500; border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;"
+              onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 18px rgba(74,20,140,0.4)';"
+              onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+        ➕ Add to List
+      </button>
+    </form>
+  </div>
+</body>

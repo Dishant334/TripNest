@@ -1,0 +1,53 @@
+<% layout("/layouts/boilerplate") %>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #e0f7fa, #e1bee7); margin: 0; padding: 0;">
+
+  <!-- ✅ Navbar stays as included in boilerplate layout -->
+  
+  <!-- ✅ Add spacing below navbar so form doesn't overlap -->
+  <div style="margin-top: 120px; display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 150px); padding-bottom: 40px;">
+
+    <div style="background: white; padding: 30px 40px; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); width: 400px;">
+      <h2 style="text-align: center; color: #4A148C; margin-bottom: 25px;">✏️ Edit Listing</h2>
+
+      <form method="POST" action="/home/<%= listing._id %>?_method=PATCH" style="display: flex; flex-direction: column; gap: 15px;">
+        
+        <label style="font-weight: bold; color: #4A148C;">Title:</label>
+        <input type="text" name="title" value="<%= listing.title %>" placeholder="Enter Title" required
+          style="padding: 10px; border: 1px solid #ccc; border-radius: 10px; font-size: 15px; outline: none;"
+          onfocus="this.style.borderColor='#7B1FA2';" onblur="this.style.borderColor='#ccc';">
+
+        <label style="font-weight: bold; color: #4A148C;">Description:</label>
+        <textarea name="description" cols="30" rows="5" placeholder="Enter Description" required
+          style="padding: 10px; border: 1px solid #ccc; border-radius: 10px; font-size: 15px; resize: none; outline: none;"
+          onfocus="this.style.borderColor='#7B1FA2';" onblur="this.style.borderColor='#ccc';"><%= listing.description %></textarea>
+
+        <label style="font-weight: bold; color: #4A148C;">Image URL:</label>
+        <input type="text" name="image" value="<%= listing.image.url ? listing.image.url : listing.image %>" placeholder="Enter Image URL" required
+           style="padding: 10px; border: 1px solid #ccc; border-radius: 10px; font-size: 15px; outline: none;"
+          onfocus="this.style.borderColor='#7B1FA2';" onblur="this.style.borderColor='#ccc';">
+
+        <label style="font-weight: bold; color: #4A148C;">Price (₹):</label> required
+        <input type="number" name="price" value="<%= listing.price %>" min="0" placeholder="Enter Price"
+          style="padding: 10px; border: 1px solid #ccc; border-radius: 10px; font-size: 15px; outline: none;"
+          onfocus="this.style.borderColor='#7B1FA2';" onblur="this.style.borderColor='#ccc';">
+
+        <label style="font-weight: bold; color: #4A148C;">Location:</label> required
+        <input type="text" name="location" value="<%= listing.location %>" placeholder="Enter Location"
+          style="padding: 10px; border: 1px solid #ccc; border-radius: 10px; font-size: 15px; outline: none;"
+          onfocus="this.style.borderColor='#7B1FA2';" onblur="this.style.borderColor='#ccc';">
+
+        <label style="font-weight: bold; color: #4A148C;">Country:</label> required
+        <input type="text" name="country" value="<%= listing.country %>" placeholder="Enter Country"
+          style="padding: 10px; border: 1px solid #ccc; border-radius: 10px; font-size: 15px; outline: none;"
+          onfocus="this.style.borderColor='#7B1FA2';" onblur="this.style.borderColor='#ccc';">
+
+        <button type="submit"
+          style="margin-top: 15px; padding: 12px; background: linear-gradient(135deg, #7B1FA2, #4A148C); color: white; font-size: 16px; border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;"
+          onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 15px rgba(74,20,140,0.4)';"
+          onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+          💾 Update Listing
+        </button>
+      </form>
+    </div>
+  </div>
+</body>

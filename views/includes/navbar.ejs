@@ -1,0 +1,103 @@
+<div style="width: 100%; display: flex; justify-content: space-between; align-items: center; height: 5rem; padding: 0 2rem; background: linear-gradient(90deg, #0F2027, #203A43, #2C5364); position: sticky; top: 0; z-index: 100; box-sizing: border-box;">
+
+  <!-- Logo -->
+  <img src="/src/logo.png" alt="TripNest Logo" style="width: 9rem; height: auto; cursor: pointer;">
+
+  <!-- Hamburger (mobile) -->
+  <div id="menuBtn"
+       onclick="toggleMenu()"
+       style="display: none; font-size: 2rem; color: white; cursor: pointer;">
+       ☰
+  </div>
+
+  <!-- Nav Links -->
+  <div id="navLinks"
+       style="display: flex; align-items: center; gap: 1.2rem;">
+    <a href="/home" 
+       onmouseover="this.style.transform='scale(1.15)'; this.style.transition='transform 0.3s';"
+       onmouseout="this.style.transform='scale(1)';"
+       style="display: inline-block; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #00f2fe, #4facfe); border-radius: 2rem; color: black; text-decoration: none; font-size: 1rem; font-weight: 500; text-align: center; transition: all 0.3s;">
+      Home
+    </a>
+
+    <a href="/home"
+       onmouseover="this.style.transform='scale(1.15)'; this.style.transition='transform 0.3s';"
+       onmouseout="this.style.transform='scale(1)';"
+       style="display: inline-block; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #00f2fe, #4facfe); border-radius: 2rem; color: black; text-decoration: none; font-size: 1rem; font-weight: 500; text-align: center;">
+     All Listing
+    </a>
+
+    <a href="/home/newlisting"
+       onmouseover="this.style.transform='scale(1.15)'; this.style.transition='transform 0.3s';"
+       onmouseout="this.style.transform='scale(1)';"
+       style="display: inline-block; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #00f2fe, #4facfe); border-radius: 2rem; color: black; text-decoration: none; font-size: 1rem; font-weight: 500; text-align: center;">
+      Add New Listing
+    </a>
+<% if(!currentUser) {%>
+     <a href="/signup"
+       onmouseover="this.style.transform='scale(1.15)'; this.style.transition='transform 0.3s';"
+       onmouseout="this.style.transform='scale(1)';"
+       style="display: inline-block; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #00f2fe, #4facfe); border-radius: 2rem; color: black; text-decoration: none; font-size: 1rem; font-weight: 500; text-align: center;">
+      Sign up
+    </a>
+
+     <a href="/login"
+       onmouseover="this.style.transform='scale(1.15)'; this.style.transition='transform 0.3s';"
+       onmouseout="this.style.transform='scale(1)';"
+       style="display: inline-block; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #00f2fe, #4facfe); border-radius: 2rem; color: black; text-decoration: none; font-size: 1rem; font-weight: 500; text-align: center;">
+      Login
+    </a>
+  <%}%>
+  <% if(currentUser) {%>
+     <a href="/logout"
+       onmouseover="this.style.transform='scale(1.15)'; this.style.transition='transform 0.3s';"
+       onmouseout="this.style.transform='scale(1)';"
+       style="display: inline-block; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #00f2fe, #4facfe); border-radius: 2rem; color: black; text-decoration: none; font-size: 1rem; font-weight: 500; text-align: center;">
+      Logout
+    </a>
+    <%}%>
+
+  </div>
+</div>
+
+<!-- Inline JS for responsiveness -->
+<script>
+  function adjustNavbar() {
+    const nav = document.getElementById('navLinks');
+    const menuBtn = document.getElementById('menuBtn');
+
+    if (window.innerWidth <= 768) {
+      nav.style.display = 'none';
+      menuBtn.style.display = 'block';
+    } else {
+      nav.style.display = 'flex';
+      menuBtn.style.display = 'none';
+      nav.style.flexDirection = 'row';
+      nav.style.position = 'static';
+      nav.style.background = 'transparent';
+      nav.style.width = 'auto';
+      nav.style.gap = '1.2rem';
+    }
+  }
+
+  function toggleMenu() {
+    const nav = document.getElementById('navLinks');
+    if (nav.style.display === 'none' || nav.style.display === '') {
+      nav.style.display = 'flex';
+      nav.style.flexDirection = 'column';
+      nav.style.alignItems = 'center';
+      nav.style.position = 'absolute';
+      nav.style.top = '5rem';
+      nav.style.right = '0';
+      nav.style.width = '100%';
+      nav.style.background = 'linear-gradient(180deg, #0F2027, #203A43, #2C5364)';
+      nav.style.padding = '1rem 0';
+      nav.style.gap = '1rem';
+    } else {
+      nav.style.display = 'none';
+    }
+  }
+
+  window.addEventListener('resize', adjustNavbar);
+  window.addEventListener('load', adjustNavbar);
+</script>

@@ -1,0 +1,145 @@
+<% layout("/layouts/boilerplate") %>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #f5f7fa, #e0f2f1); margin: 0; padding: 0;">
+
+  <!-- ✅ Space below navbar -->
+  <div style="margin-top: 120px; display: flex; justify-content: center; align-items: center; flex-direction: column; min-height: calc(100vh - 150px);">
+
+    <!-- 🏠 Listing Card -->
+    <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); width: 400px; text-align: center;">
+      
+      <h2 style="color: #1A237E; margin-bottom: 10px; font-size: 26px; font-weight: bold;">
+        <%= listing.title %>
+      </h2>
+
+      <p style="font-size: 15px; color: #555; margin-bottom: 15px; line-height: 1.5;">
+        <%= listing.description %>
+      </p>
+
+      <img src="<%= listing.image %>" alt="Listing Image"
+           style="width: 100%; height: 230px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+
+      <p style="font-size: 15px; color: #555; margin-bottom: 15px;">
+        Listed by <strong><%= listing.owner ? listing.owner.username : "Unknown User" %></strong>
+      </p>
+
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        <li style="font-size: 18px; color: #2E7D32; margin-bottom: 8px;">
+          💰 ₹<%= listing.price.toLocaleString("en-IN") %>
+        </li>
+        <li style="font-size: 15px; color: #444; margin-bottom: 5px;">
+          📍 <%= listing.location %>
+        </li>
+        <li style="font-size: 15px; color: #777;">
+          🌍 <%= listing.country %>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ✏️ Edit & Delete Buttons (only for owner) -->
+    <% if (currentUser && currentUser._id.equals(listing.owner._id)) { %>
+      <div style="margin-top: 25px; display: flex; gap: 15px;">
+        <a href="/home/<%= listing._id %>/edit"
+           style="text-decoration: none; background: linear-gradient(135deg, #7B1FA2, #4A148C); color: white; padding: 10px 20px; border-radius: 10px; font-weight: 500; transition: all 0.3s ease;"
+           onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 5px 15px rgba(74,20,140,0.4)';"
+           onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+          ✏️ Edit Listing
+        </a>
+
+        <form method="POST" action="/home/<%= listing._id %>?_method=DELETE" style="margin: 0;">
+          <button 
+            style="background: linear-gradient(135deg, #E53935, #B71C1C); color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 500; cursor: pointer; transition: all 0.3s ease;"
+            onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 5px 15px rgba(183,28,28,0.4)';"
+            onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+            🗑️ Delete Listing
+          </button>
+        </form>
+      </div>
+    <% } %>
+
+    <!-- ⭐ Review Section -->
+    <div style="margin-top: 40px; background: white; padding: 30px; border-radius: 18px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); width: 420px;">
+      <h4 style="color: #1A237E; margin-bottom: 20px; text-align: center; font-size: 22px; font-weight: 600;">
+        ⭐ Leave a Review
+      </h4>
+
+      <% if (currentUser) { %>
+        <form action="/home/<%= listing._id %>/reviews" method="POST" style="display: flex; flex-direction: column; gap: 18px;">
+          <!-- Rating -->
+          <div style="display: flex; flex-direction: column; align-items: flex-start;">
+            <label for="rating" style="font-size: 15px; font-weight: 500; color: #333; margin-bottom: 6px;">Rating</label>
+            <input type="range" min="1" max="5" id="rating" name="review[rating]" required
+                   style="width: 100%; accent-color: #4A148C; cursor: pointer;">
+            <div style="display: flex; justify-content: space-between; width: 100%; font-size: 13px; color: #777;">
+              <span>1★</span><span>2★</span><span>3★</span><span>4★</span><span>5★</span>
+            </div>
+          </div>
+
+          <!-- Comment -->
+          <div style="display: flex; flex-direction: column; align-items: flex-start;">
+            <label for="comment" style="font-size: 15px; font-weight: 500; color: #333; margin-bottom: 6px;">Comments</label>
+            <textarea name="review[comment]" id="comment" cols="30" rows="5" required
+                      placeholder="Share your experience..."
+                      style="width: 100%; resize: none; padding: 10px; border-radius: 10px; border: 1px solid #ccc; font-size: 14px; color: #333; font-family: inherit; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); transition: border 0.3s ease;"
+                      onfocus="this.style.border='1px solid #4A148C';"
+                      onblur="this.style.border='1px solid #ccc';"></textarea>
+          </div>
+
+          <button type="submit"
+                  style="align-self: center; background: linear-gradient(135deg, #4A148C, #7B1FA2); color: white; border: none; padding: 10px 25px; border-radius: 10px; font-weight: 500; cursor: pointer; transition: all 0.3s ease;"
+                  onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 5px 15px rgba(74,20,140,0.3)';"
+                  onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+            💬 Submit Review
+          </button>
+        </form>
+      <% } else { %>
+        <p style="text-align: center; color: #555;">Please <a href="/login" style="color:#4A148C; text-decoration:none; font-weight:600;">login</a> to post a review.</p>
+      <% } %>
+
+      <!-- 💬 All Reviews -->
+      <h4 style="color: #1A237E; margin: 30px 0 20px; text-align: center; font-size: 22px; font-weight: 600;">
+        💬 All Reviews
+      </h4>
+
+      <% if (listing.reviews.length === 0) { %>
+        <p style="text-align: center; color: #777; font-size: 15px; font-style: italic;">
+          No reviews yet. Be the first to share your experience!
+        </p>
+      <% } else { %>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 15px;">
+          <% for (let review of listing.reviews) { %>
+            <li style="background: #ffffff; border-radius: 14px; padding: 15px 20px; 
+                       box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+                       transition: all 0.3s ease; cursor: default;"
+                onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 6px 15px rgba(0,0,0,0.1)';"
+                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)';">
+              
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <p style="margin: 0; color: #333; font-size: 15px; line-height: 1.5;">
+                  <%= review.comment %>
+                </p>
+
+                <span style="font-size: 16px; color: #FFD700; font-weight: bold;">
+                  <% for (let i = 0; i < review.rating; i++) { %>★<% } %>
+                  <% for (let i = review.rating; i < 5; i++) { %>☆<% } %>
+                </span>
+              </div>
+
+              <% if (currentUser && review.author && currentUser._id.equals(review.author._id)) { %>
+                <form action="/home/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST" style="margin-top: 10px;">
+                  <button 
+                    style="background-color: black; color: white; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer;">
+                    Delete
+                  </button>
+                </form>
+              <% } %>
+            </li>
+          <% } %>
+        </ul>
+      <% } %>
+    </div>
+
+    <!-- 🔙 Back Button -->
+    <a href="/home" style="margin-top: 30px; color: #4A148C; text-decoration: none; font-weight: 600;">⬅️ Back to Listings</a>
+
+  </div>
+</body>

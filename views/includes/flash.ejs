@@ -1,0 +1,51 @@
+<% if (success && success.length) { %>
+  <div 
+    style="
+      background-color: #e6f9ee;
+      color: #207a3c;
+      border: 1px solid #b5e2c0;
+      padding: 16px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      margin: 20px auto;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      animation: slideDown 0.4s ease;
+    ">
+    <%= success %>
+  </div>
+
+  <style>
+    @keyframes slideDown {
+      from { transform: translateY(-10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+
+  <script>
+    setTimeout(() => {
+      const alert = document.querySelector('div[style*="background-color"]');
+      if (alert) alert.style.display = 'none';
+    }, 4000);
+  </script>
+<% } %>
+
+<% if (error && error.length) { %>
+  <div style="
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: #6b0f1a;
+    border: 1px solid rgba(255, 0, 0, 0.2);
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    margin: 20px auto;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(255, 0, 0, 0.15);
+  ">
+    ⚠️ <%= error.message || error %>
+  </div>
+<% } %>
